@@ -1,0 +1,6 @@
+# Claude Code session worktrees. A stray `git add -A` would otherwise stage a
+# live worktree as an embedded repository that no clone can fetch.
+.claude/worktrees/
+
+# Python bytecode
+__pycache__/
