@@ -40,7 +40,7 @@ The fastest path:
 1. **Get the code on your laptop.** Pick whichever path fits you:
    - **Fork (recommended if you want to keep your work).** Sign in to
      GitHub, click **Fork** at the top right of the repo page, then
-     clone *your fork* — e.g. `git clone https://github.com/<your-username>/aixscience-hackathon-starter`.
+     clone *your fork* — e.g. `git clone https://github.com/<your-username>/hackathon-starter`.
      This gives you a personal copy you can commit to all weekend, share
      with teammates, and revisit after the hackathon. Drop your project
      code in a new folder of your fork (e.g. `my-project/`) so it lives
@@ -51,15 +51,48 @@ The fastest path:
    - **Download ZIP (no GitHub account needed).** Click the green
      **`<> Code`** button → **Download ZIP** → unzip it somewhere you
      can find again. Lowest friction; you won't be able to push your
-     code back to GitHub from this copy.
-2. **Install Claude Code** if you haven't already:
-   <https://www.claude.com/product/claude-code>
-3. **Open this folder in Claude Code.** On Mac/Linux: `cd
-   aixscience-hackathon-starter && claude`. On Windows: open the folder in
-   VS Code with the Claude Code extension installed.
-4. Run the **Hello World** exercises below in order. They take ~15
-   minutes total and tell you exactly which piece (if any) of your
-   setup needs attention.
+     code back to GitHub from this copy. (The unzipped folder is named
+     `hackathon-starter-main`; use that name in step 3.)
+2. **Install Claude Code in your terminal** if you haven't already
+   (full guide: <https://code.claude.com/docs/en/terminal-guide>). On
+   Mac/Linux, open **Terminal** and run:
+
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+
+   If `claude` then says *command not found*, add the install folder to
+   your PATH and reload your shell:
+
+   ```bash
+   # Mac (default zsh shell)
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+   # Linux / bash
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+   ```
+
+   On Windows, follow the Windows steps in the guide above (or use the
+   VS Code extension).
+3. **Open this folder in Claude Code and log in.** On Mac/Linux:
+
+   ```bash
+   cd hackathon-starter     # or hackathon-starter-main if you downloaded the ZIP
+   claude
+   ```
+
+   The first time, Claude Code asks you to log in: choose your Claude
+   account and sign in with your **Scripps** account. On Windows: open the
+   folder in VS Code with the Claude Code extension installed.
+4. **Start the Hello World.** Claude Code is now waiting for you to type.
+   Paste this as your first message:
+
+   ```text
+   Open hello-world/hello_claude.md and walk me through it step by step.
+   ```
+
+   Then continue with the rest of the [Quickstart](#quickstart) below (HPC,
+   then AWS). The exercises take ~15 minutes total and tell you exactly
+   which piece (if any) of your setup needs attention.
 
 You'll spend almost all of your hackathon time *talking to Claude in
 plain English* — telling it what you want, and letting it run the
