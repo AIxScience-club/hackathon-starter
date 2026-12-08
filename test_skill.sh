@@ -24,9 +24,9 @@ SSO_START_URL="https://d-9267e96a16.awsapps.com/start"
 SSO_REGION="us-west-2"
 ACCOUNT_ID="127696279288"
 REGION="us-west-2"
-SSO_ROLE_NAME="Hackathon"   # adjust if yours differs (check the SSO portal)
+SSO_ROLE_NAME="Hackathon-Participant"   # adjust if yours differs (check the SSO portal)
 
-BUCKET="scrippsresearch-${PROFILE}-hackathon"   # must be globally unique; lowercase only
+BUCKET="scrippsresearch-hackathon-${PROFILE}"   # prefix scrippsresearch-hackathon- is required; lowercase only
 OPEN_DATA_BUCKET="sea-ad-single-cell-profiling"
 OPEN_DATA_PREFIX="PFC/RNAseq/"
 

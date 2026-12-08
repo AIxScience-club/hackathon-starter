@@ -99,7 +99,7 @@ Back in the terminal, you'll be asked which account and role to use:
 | Prompt | Value |
 |---|---|
 | Account | `Scripps Research Hackathon (127696279288)` |
-| Role | the role you've been granted (for this event it's usually `Hackathon`; admins may see `AWSAdministratorAccess`) |
+| Role | the role you've been granted (for this event it's `Hackathon-Participant`; admins may see `AWSAdministratorAccess`) |
 | Default client region | `us-west-2` |
 | Default output format | `json` |
 | Profile name | `jdoe-scripps` *(or your preferred name)* |
@@ -118,7 +118,7 @@ sso_registration_scopes = sso:account:access
 [profile jdoe-scripps]
 sso_session = scripps-hackathon
 sso_account_id = 127696279288
-sso_role_name = Hackathon
+sso_role_name = Hackathon-Participant
 region = us-west-2
 output = json
 ```
@@ -243,4 +243,4 @@ admin — different participants may have been granted different roles.
 
 **Bucket name already taken**
 S3 bucket names are globally unique. Add a suffix to the `BUCKET` variable
-in `test_skill.sh` (e.g. `scrippsresearch-jdoe-scripps-hackathon-2026`).
+in `test_skill.sh` (e.g. `scrippsresearch-hackathon-jdoe-2`; keep the `scrippsresearch-hackathon-` prefix, which is required).

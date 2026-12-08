@@ -196,8 +196,8 @@ collisions, and makes cleanup easy.
 
 ### Create your bucket (do this once)
 ```bash
-# Name format: scrippsresearch-<yourname>-hackathon
-aws s3 mb s3://scrippsresearch-<yourname>-hackathon \
+# Name format: scrippsresearch-hackathon-<yourname>  (the prefix is required: the role can only create buckets that start with scrippsresearch-hackathon-)
+aws s3 mb s3://scrippsresearch-hackathon-<yourname> \
   --region us-west-2 --profile <profile>
 ```
 
@@ -206,20 +206,20 @@ Bucket names are globally unique — if the name is taken, add a short suffix
 
 ### Upload / download (from laptop)
 ```bash
-aws s3 cp ./output.png s3://scrippsresearch-<yourname>-hackathon/output.png \
+aws s3 cp ./output.png s3://scrippsresearch-hackathon-<yourname>/output.png \
   --profile <profile> --region us-west-2
 
-aws s3 cp s3://scrippsresearch-<yourname>-hackathon/output.png . \
+aws s3 cp s3://scrippsresearch-hackathon-<yourname>/output.png . \
   --profile <profile> --region us-west-2
 
 # Sync an entire folder
-aws s3 sync ./results/ s3://scrippsresearch-<yourname>-hackathon/results/ \
+aws s3 sync ./results/ s3://scrippsresearch-hackathon-<yourname>/results/ \
   --profile <profile> --region us-west-2
 ```
 
 ### From within EC2 (requires instance profile)
 ```bash
-aws s3 cp /data/output.png s3://scrippsresearch-<yourname>-hackathon/output.png \
+aws s3 cp /data/output.png s3://scrippsresearch-hackathon-<yourname>/output.png \
   --region us-west-2
 # No --profile needed — credentials come from the instance metadata service
 ```
@@ -242,8 +242,8 @@ cat > /tmp/bucket-policy.json << 'EOF'
       },
       "Action": ["s3:GetObject", "s3:ListBucket"],
       "Resource": [
-        "arn:aws:s3:::scrippsresearch-<yourname>-hackathon",
-        "arn:aws:s3:::scrippsresearch-<yourname>-hackathon/*"
+        "arn:aws:s3:::scrippsresearch-hackathon-<yourname>",
+        "arn:aws:s3:::scrippsresearch-hackathon-<yourname>/*"
       ]
     }
   ]
@@ -251,7 +251,7 @@ cat > /tmp/bucket-policy.json << 'EOF'
 EOF
 
 aws s3api put-bucket-policy \
-  --bucket scrippsresearch-<yourname>-hackathon \
+  --bucket scrippsresearch-hackathon-<yourname> \
   --policy file:///tmp/bucket-policy.json \
   --profile <profile> --region us-west-2
 ```
@@ -261,7 +261,7 @@ participants). They can then access your bucket with their own profile —
 no credentials sharing needed:
 
 ```bash
-aws s3 ls s3://scrippsresearch-<yourname>-hackathon/ --profile <their-profile>
+aws s3 ls s3://scrippsresearch-hackathon-<yourname>/ --profile <their-profile>
 ```
 
 To also allow teammates to write (e.g. a shared results bucket), add

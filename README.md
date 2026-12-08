@@ -160,7 +160,7 @@ Open this repo in Claude Code and try any of these:
 
 write me an sbatch script for Garibaldi that runs train.py on 1 GPU for 4 hours
 
-create an S3 bucket called scrippsresearch-<myname>-hackathon and upload my results folder
+create an S3 bucket called scrippsresearch-hackathon-<myname> and upload my results folder
 
 I got "Token has expired" — what now?
 ```
@@ -181,13 +181,13 @@ up ([AWS_SETUP.md](AWS_SETUP.md)) and `aws sso login` has succeeded:
 ```bash
 # Make a bucket for yourself or your team (once). Names are global,
 # so include your name or team name.
-aws s3 mb s3://scrippsresearch-<yourname>-hackathon   --region us-west-2 --profile <your-profile>
+aws s3 mb s3://scrippsresearch-hackathon-<yourname>   --region us-west-2 --profile <your-profile>
 
 # Upload a data folder from your laptop
-aws s3 sync ./my-data/ s3://scrippsresearch-<yourname>-hackathon/my-data/   --profile <your-profile>
+aws s3 sync ./my-data/ s3://scrippsresearch-hackathon-<yourname>/my-data/   --profile <your-profile>
 
 # Pull it down later (laptop, EC2, or HPC scratch)
-aws s3 sync s3://scrippsresearch-<yourname>-hackathon/my-data/ data/   --profile <your-profile>
+aws s3 sync s3://scrippsresearch-hackathon-<yourname>/my-data/ data/   --profile <your-profile>
 ```
 
 Or just ask Claude: *"/hackathon-aws make me a bucket and upload my
