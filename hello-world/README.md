@@ -23,7 +23,9 @@ Claude in this repo "what does this error mean?"
 
 Open this repo in Claude Code (`claude` from the repo root, or use the
 VS Code / JetBrains extension), then work through
-[hello_claude.md](hello_claude.md). It's a guided tour that has you:
+[hello_claude.md](hello_claude.md): read it and type each prompt it
+gives you into Claude, or ask Claude "Open hello-world/hello_claude.md
+and walk me through it step by step." It's a guided tour that has you:
 
 - Ask Claude to read and write files in this repo
 - Try the `/hackathon-aws` **slash command**

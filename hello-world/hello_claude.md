@@ -15,19 +15,28 @@ terminal, that's fine too — you'll mostly type into the Claude prompt.
 
 ## 0. Open this repo in Claude Code
 
-Make sure you've installed Claude Code: <https://www.claude.com/product/claude-code>
+Make sure you've installed Claude Code (see step 2 of the main
+[README](../README.md#never-used-github-before-start-here), or the
+[terminal install guide](https://code.claude.com/docs/en/terminal-guide)).
 
-Then, in this folder:
+Then, in the repo folder (`hackathon-starter`, or `hackathon-starter-main`
+if you downloaded the ZIP):
 
 ```bash
 claude
 ```
 
 (Or, in VS Code / a JetBrains IDE: open this folder, then open the
-Claude Code panel.)
+Claude Code panel.) The first time, log in with your Scripps account.
 
 You should see a prompt at the bottom of the window. That's where you
 type. Everything above is Claude's output and tool activity.
+
+**How to use this page:** keep it open (e.g. on GitHub) and type each
+prompt in the grey boxes below into Claude Code, in order. Everything
+you type is plain English. Prefer to be led? Type
+`Open hello-world/hello_claude.md and walk me through it step by step.`
+and Claude will take you through it.
 
 ---
 

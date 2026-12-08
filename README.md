@@ -163,10 +163,17 @@ HPC specifically.
 
 ### 1. Get fluent with Claude Code (5 minutes)
 
-Open this repo in Claude Code and follow
-[hello-world/hello_claude.md](hello-world/hello_claude.md). You'll try
-slash commands, switch into auto-accept-edits / plan mode, and run
-**auto mode** so you've seen all of it once before it matters.
+[hello-world/hello_claude.md](hello-world/hello_claude.md) is a short
+guided tour. Keep it open in your browser and type each prompt it gives
+you into Claude Code (started with `claude` in this folder). Or just ask
+Claude to lead you, in plain English:
+
+```text
+Open hello-world/hello_claude.md and walk me through it step by step.
+```
+
+You'll try slash commands, switch into auto-accept-edits / plan mode,
+and run **auto mode** so you've seen all of it once before it matters.
 
 ### 2. Set up the HPC (5 minutes once your account is provisioned)
 
