@@ -34,8 +34,15 @@ whose names contain any of:
 object-browsing server. Use the `aws` CLI for all S3 work; see *S3 buckets*
 below.)
 
-**If any are missing — STOP.** Reply to the user with exactly this and
-nothing else:
+**If they are missing, only stop when the task needs them.** Questions about
+the hackathon account itself (the resource inventory below, how to launch or
+SSH into an instance, S3 buckets, Bedrock model IDs) are answered from this
+file and the `aws` CLI, so answer those normally and add one short closing
+line: "Optional: for live pricing and AWS doc lookups, install the
+aws-pricing and aws-docs MCP servers (AWS_SETUP.md, step 7)."
+
+**If the task needs live pricing or AWS documentation lookups and the servers
+are missing — STOP.** Reply to the user with exactly this and nothing else:
 
 > The hackathon-aws MCP servers aren't installed yet. First set your AWS SSO
 > profile name, then run these commands and restart Claude Code:

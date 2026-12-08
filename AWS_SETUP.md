@@ -223,6 +223,34 @@ Two things to keep in mind:
 
 ---
 
+## 7. (Optional) Add live pricing and AWS docs lookups
+
+`/hackathon-aws` works without this step. These two MCP servers let
+Claude look up live EC2/GPU prices ("how much is a g6e.xlarge per
+hour?") and current AWS documentation. Do this **after** steps 2–3, since
+the pricing server needs your SSO profile. Run once in your terminal,
+then restart Claude Code:
+
+```bash
+# Your AWS SSO profile name from step 2 (e.g. jdoe-scripps)
+export AWS_SSO_PROFILE=<your-sso-profile>
+
+# uv runs the servers (skip if you already have it)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# aws-pricing calls AWS APIs, so it MUST be given your profile + region
+claude mcp add aws-pricing -e AWS_PROFILE=$AWS_SSO_PROFILE -e AWS_REGION=us-west-2 -- uvx awslabs.aws-pricing-mcp-server@latest
+
+# aws-docs serves public documentation and needs no credentials
+claude mcp add aws-docs -- uvx awslabs.aws-documentation-mcp-server@latest
+```
+
+Without `-e AWS_PROFILE=…`, the pricing server falls back to default
+credentials (which don't exist) and fails with `Unable to locate
+credentials`. Check they're connected with `/mcp` inside Claude Code.
+
+---
+
 ## Troubleshooting
 
 **`aws: command not found`**

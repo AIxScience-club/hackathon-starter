@@ -100,6 +100,11 @@ Claude reads the full account inventory (VPCs, subnets, security
 groups, AMIs, Bedrock model IDs) before responding. You'll see it cite
 exact resource IDs rather than guessing.
 
+You don't need AWS set up yet for this one: the inventory is built into
+the command. If Claude mentions installing optional "MCP servers" for
+pricing and docs, you can ignore that for now; it's covered later in
+[AWS_SETUP.md](../AWS_SETUP.md) (step 7, optional).
+
 You don't need a slash command for HPC — the `scripps-garibaldi-hpc`
 skill auto-loads when you ask about Garibaldi. Try:
 
