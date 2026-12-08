@@ -105,7 +105,7 @@ has simply expired, run `aws sso login --profile <your-sso-profile>` instead.)
 | S3 gateway endpoint | `vpce-0ebf641ca3311f239` | Free S3 traffic from all subnets |
 | EICE endpoint | `eice-0ecadad192e23f430` | SSH to private instances |
 | EICE security group | `sg-09d5ef7889a26f56a` | `hackathon-eice-instance` |
-| IAM instance profile | `hackathon-ec2-profile` | Provisioned; attach at launch for S3 + Bedrock access |
+| IAM instance profile | `hackathon-workload` | Provisioned; attach at launch for S3 + Bedrock access |
 
 Private instances have **outbound internet** via NAT. EICE provides SSH.
 S3 traffic is free via gateway endpoint.
@@ -124,7 +124,7 @@ INSTANCE_ID=$(aws ec2 run-instances \
   --instance-type $INSTANCE_TYPE \
   --subnet-id subnet-0096ffc9c05bebab3 \
   --security-group-ids sg-09d5ef7889a26f56a \
-  --iam-instance-profile Name=hackathon-ec2-profile \
+  --iam-instance-profile Name=hackathon-workload \
   --metadata-options HttpTokens=required \
   --tag-specifications \
     'ResourceType=instance,Tags=[{Key=Name,Value=<name>-hackathon}]' \

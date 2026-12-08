@@ -35,7 +35,7 @@ AMI_ID="ami-07d0e20047e0bdffe"
 INSTANCE_TYPE="t3.micro"           # smallest viable for hello-world
 SUBNET_ID="subnet-0096ffc9c05bebab3"
 SG_ID="sg-09d5ef7889a26f56a"
-INSTANCE_PROFILE="hackathon-ec2-profile"
+INSTANCE_PROFILE="hackathon-workload"
 INSTANCE_NAME="${PROFILE}-hackathon-test"
 
 # ---------- Flags ----------
