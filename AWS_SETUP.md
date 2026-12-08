@@ -265,6 +265,14 @@ The CLI prints a URL and a code. Open the URL in any browser, enter the
 code, and complete sign-in. The CLI will continue once it sees the
 approval.
 
+**Hackathon account (127696279288) not listed / "No access" for Hackathon-Participant**
+Your Scripps login works, but you haven't been added to the hackathon
+account yet (you may see other accounts you already had, e.g. a lab
+account). IT adds participants from the registration list, so recent
+registrants can lag by a day or two. Message the organizers in Slack
+with your Scripps email. Nothing needs to be redone afterwards: just run
+`aws sso login --profile <your-profile>` again and continue from step 4.
+
 **`AccessDenied` on a specific action**
 Your SSO role may not include that permission. Check with the hackathon
 admin — different participants may have been granted different roles.
