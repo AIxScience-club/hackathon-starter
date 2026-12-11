@@ -7,7 +7,6 @@ account.
 By the end of this guide you'll be able to:
 
 - Run `aws` commands against account `127696279288` in `us-west-2`
-  (Bedrock calls use `us-east-1`, where all the Claude models are enabled)
 - Have Claude execute those commands on your behalf via the skill
 - Run `./test_skill.sh` to verify everything works
 
