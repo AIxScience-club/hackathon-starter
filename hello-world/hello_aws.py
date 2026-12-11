@@ -47,6 +47,7 @@ except ImportError:
 
 
 REGION = "us-west-2"
+BEDROCK_REGION = "us-east-1"  # newer Claude models are only enabled in us-east-1
 ACCOUNT_ID = "127696279288"
 OPEN_DATA_BUCKET = "sea-ad-single-cell-profiling"
 OPEN_DATA_PREFIX = "PFC/RNAseq/"
@@ -135,7 +136,7 @@ def main(profile: str) -> int:
     # ---------- Step 4: Ask Claude via Bedrock ----------
     step(4, "Ask Claude (Bedrock) to say hello")
     try:
-        bedrock = session.client("bedrock-runtime")
+        bedrock = session.client("bedrock-runtime", region_name=BEDROCK_REGION)
         body = {
             "anthropic_version": "bedrock-2023-05-31",
             "max_tokens": 120,

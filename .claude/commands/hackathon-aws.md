@@ -8,7 +8,8 @@ and other ops not covered by those servers.
 ## Account & region
 
 - **Account:** `127696279288`
-- **Region:** `us-west-2`
+- **Region:** `us-west-2` for everything (S3, EC2, VPC) **except Bedrock**
+- **Bedrock region:** `us-east-1`. Only the Claude 4.x models are enabled in us-west-2; every model below works in us-east-1. Always pass `--region us-east-1` / `region_name="us-east-1"` for `bedrock-runtime` calls.
 - **SSO profile:** `<profile>` — ask the user for theirs (e.g. `jdoe-scripps`) and use it in every command below
 - **SSO start URL:** `https://d-9267e96a16.awsapps.com/start`
 
@@ -321,33 +322,38 @@ Claude models on Bedrock are called through an **inference profile ID**
 
 ### Inference profile IDs (verified December 2026)
 
-These models were tested with a live `invoke-model` call in the hackathon
-account on 2026-12-05:
+Call Bedrock in **`us-east-1`**. These models were tested with a live call
+in the hackathon account on 2026-12-11:
 
 | Model | Profile ID |
 |---|---|
+| Claude Opus 5.5 | `us.anthropic.claude-opus-5-5` |
+| Claude Sonnet 5.5 | `us.anthropic.claude-sonnet-5-5` |
+| Claude Haiku 5.5 | `us.anthropic.claude-haiku-5-5` |
+| Claude Fable 5.2 | `us.anthropic.claude-fable-5-2` |
+| Claude Fable 5.1 | `us.anthropic.claude-fable-5-1` |
+| Claude Fable 5 | `us.anthropic.claude-fable-5` |
+| Claude Opus 5 | `us.anthropic.claude-opus-5` |
+| Claude Sonnet 5 | `us.anthropic.claude-sonnet-5` |
+| Claude Opus 4.8 | `us.anthropic.claude-opus-4-8` |
+| Claude Opus 4.7 | `us.anthropic.claude-opus-4-7` |
 | Claude Opus 4.6 | `us.anthropic.claude-opus-4-6-v1` |
 | Claude Opus 4.5 | `us.anthropic.claude-opus-4-5-20251101-v1:0` |
 | Claude Sonnet 4.6 | `us.anthropic.claude-sonnet-4-6` |
 | Claude Haiku 4.5 | `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-`aws bedrock list-inference-profiles` lists many more Claude models (including
-newer ones), but listed is not the same as enabled: calling an unlisted-above
-model may fail with `AccessDeniedException ... is not available for this account`.
-Stick to the table unless the organizers announce more models. To check one
-yourself:
+If a call fails with `AccessDeniedException ... is not available for this
+account`, check the region first: in `us-west-2` and `us-east-2` only the 4.x
+models work. To check a model yourself:
 
 ```bash
-aws bedrock-runtime invoke-model --region us-west-2 --profile <profile> \
-  --model-id <profile-id> --cli-binary-format raw-in-base64-out \
-  --body '{"anthropic_version":"bedrock-2023-05-31","max_tokens":20,"messages":[{"role":"user","content":"Say ok"}]}' \
-  bedrock-test.json && cat bedrock-test.json
+aws bedrock-runtime invoke-model --region us-east-1 --profile <profile>   --model-id <profile-id> --cli-binary-format raw-in-base64-out   --body '{"anthropic_version":"bedrock-2023-05-31","max_tokens":20,"messages":[{"role":"user","content":"Say ok"}]}'   bedrock-test.json && cat bedrock-test.json
 ```
 
 ```python
 import boto3, json
 
-bedrock = boto3.client("bedrock-runtime", region_name="us-west-2")
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
 
 def ask_claude(prompt, model="us.anthropic.claude-haiku-4-5-20251001-v1:0",
                max_tokens=1024):
