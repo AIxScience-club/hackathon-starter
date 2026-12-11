@@ -71,8 +71,30 @@ The fastest path:
    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
    ```
 
-   On Windows, follow the Windows steps in the guide above (or use the
-   VS Code extension).
+   **On Windows:**
+
+   1. Install [Git for Windows](https://git-scm.com/downloads/win)
+      (accept the defaults). Claude Code uses its Git Bash to run the
+      kit's bash commands, such as `./test_skill.sh`.
+   2. Open **PowerShell** (no admin needed) and run the command below.
+      It shows no progress while it downloads, so give it a minute.
+
+      ```powershell
+      irm https://claude.ai/install.ps1 | iex
+      ```
+
+   3. Open a **new** PowerShell window and continue with step 3 below.
+
+   If `claude` then says *is not recognized*, add the install folder to
+   your PATH, then open a new PowerShell window:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('PATH', [Environment]::GetEnvironmentVariable('PATH','User') + ";$env:USERPROFILE\.local\bin", 'User')
+   ```
+
+   Prefer not to use a terminal? The
+   [Claude Code desktop app](https://code.claude.com/docs/en/desktop-quickstart)
+   works too.
 3. **Open this folder in Claude Code and log in.** On Mac/Linux:
 
    ```bash
@@ -81,8 +103,13 @@ The fastest path:
    ```
 
    The first time, Claude Code asks you to log in: choose your Claude
-   account and sign in with your **Scripps** account. On Windows: open the
-   folder in VS Code with the Claude Code extension installed.
+   account and sign in with your **Scripps** account. On Windows, in
+   PowerShell (adjust the path to wherever you put the folder):
+
+   ```powershell
+   cd $HOME\Downloads\hackathon-starter-main
+   claude
+   ```
 4. **Start the Hello World.** Claude Code is now waiting for you to type.
    Paste this as your first message:
 
